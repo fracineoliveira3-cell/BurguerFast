@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Delicie-se com hambúrgueres suculentos e batatas fritas crocantes, estilo McDonald's. Peça agora e experimente o sabor da tradição!">
+    <meta name="keywords" content="hambúrguer, batata frita, fast food, McDonald's, delivery">
+    <title>BurgerFast - Hambúrgueres e Batatas Frescas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #D52B1E;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        nav a {
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #FFC72C;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        /* Seções */
+        section {
+            min-height: 100vh;
+            padding: 5rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .hero {
+            background: linear-gradient(to right, #D52B1E, #FFC72C);
+            color: #fff;
+        }
+        .cta-btn {
+            background-color: #FFC72C;
+            color: #D52B1E;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .about {
+            background-color: #f9f9f9;
+        }
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .about-text {
+            flex: 1;
+            text-align: left;
+        }
+        .about-image {
+            flex: 1;
+            max-width: 400px;
+        }
+        .benefits {
+            background-color: #fff;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .benefit {
+            padding: 1rem;
+            border-radius: 10px;
+            background: #f9f9f9;
+            text-align: center;
+        }
+        .products {
+            background-color: #f9f9f9;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 1rem;
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .gallery {
+            background-color: #fff;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .testimonials {
+            background-color: #f9f9f9;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .testimonial {
+            background: #fff;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .testimonial img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+        .faq {
+            background-color: #fff;
+        }
+        .faq-item {
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+        .faq-question {
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0.5rem;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        .faq-answer {
+            display: none;
+            padding: 0.5rem;
+        }
+        .contact form {
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        input, textarea {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        /* Footer */
+        footer {
+            background-color: #D52B1E;
+            color: #fff;
+            padding: 2rem;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #D52B1E;
+                padding: 1rem;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            section {
+                padding: 4rem 1rem 1rem;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">BurgerFast</div>
+        <nav>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <ul id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#benefits">Benefícios</a></li>
+                <li><a href="#products">Produtos</a></li>
+                <li><a href="#gallery">Galeria</a></li>
+                <li><a href="#testimonials">Depoimentos</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Hambúrgueres Suculentos e Batatas Crocantes</h1>
+        <p>Experimente o sabor autêntico do fast food, preparado com ingredientes frescos e paixão. Peça agora e sinta a diferença em cada mordida!</p>
+        <button class="cta-btn" onclick="scrollToSection('products')">Ver Produtos</button>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Sobre Nós</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Nossa história começou com a paixão por hambúrgueres perfeitos, inspirados no estilo icônico do McDonald's. Desde 2020, servimos milhões de refeições deliciosas, focando em qualidade, rapidez e satisfação.</p>
+                <h3>Missão</h3>
+                <p>Entregar refeições deliciosas e acessíveis para todos, com ingredientes frescos e processos eficientes.</p>
+                <h3>Visão</h3>
+                <p>Ser a referência em fast food inovador, expandindo para novos sabores e tecnologias.</p>
+                <h3>Valores</h3>
+                <p>Qualidade, rapidez, sustentabilidade e satisfação do cliente em primeiro lugar.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://via.placeholder.com/400x300?text=Loja+BurgerFast" alt="Imagem da loja BurgerFast">
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="benefits">
+        <h2>Por Que Escolher a BurgerFast?</h2>
+        <div class="benefits-grid">
+            <div class="benefit">
+                <i class="fas fa-clock fa-2x" style="color: #D52B1E;"></i>
+                <h3>Rapidez</h3>
+                <p>Seu pedido pronto em minutos, sem filas.</p>
+            </div>
+            <div class="benefit">
+                <i class="fas fa-leaf fa-2x" style="color: #D52B1E;"></i>
+                <h3>Ingredientes Frescos</h3>
+                <p>Sempre frescos e de alta qualidade.</p>
+            </div>
+            <div class="benefit">
+                <i class="fas fa-truck fa-2x" style="color: #D52B1E;"></i>
+                <h3>Delivery Rápido</h3>
+                <p>Entrega em até 30 minutos na sua região.</p>
+            </div>
+            <div class="benefit">
+                <i class="fas fa-star fa-2x" style="color: #D52B1E;"></i>
+                <h3>Sabor Inigualável</h3>
+                <p>Sabor que lembra o melhor fast food.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <h2>Nossos Produtos</h2>
+        <p>Explore nossa variedade de hambúrgueres, batatas e combos. Tudo preparado com carinho!</p>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Hamburguer+Clasico" alt="Hambúrguer Clássico">
+                <h3>Hambúrguer Clássico</h3>
+                <p>Saboroso hambúrguer com queijo, alface e molho especial. Perfeito para um lanche rápido.</p>
+                <p><strong>R$ 15,00</strong></p>
+                <button class="cta-btn">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Hamburguer+Duplo" alt="Hambúrguer Duplo">
+                <h3>Hambúrguer Duplo</h3>
+                <p>Dois hambúrgueres suculentos com queijo derretido e molhos variados.</p>
+                <p><strong>R$ 22,00</strong></p>
+                <button class="cta-btn">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Batata+Frita" alt="Batata Frita">
+                <h3>Batata Frita</h3>
+                <p>Crocante e dourada, perfeita para acompanhar qualquer refeição.</p>
+                <p><strong>R$ 8,00</strong></p>
+                <button class="cta-btn">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Batata+Com+Queijo" alt="Batata com Queijo">
+                <h3>Batata com Queijo</h3>
+                <p>Batatas fritas cobertas com queijo derretido e bacon crocante.</p>
+                <p><strong>R$ 12,00</strong></p>
+                <button class="cta-btn">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Combo+Familia" alt="Combo Família">
+                <h3>Combo Família</h3>
+                <p>Hambúrguer + Batata + Refrigerante. Ideal para compartilhar.</p>
+                <p><strong>R$ 25,00</strong></p>
+                <button class="cta-btn">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Refrigerante" alt="Refrigerante">
+                <h3>Refrigerante</h3>
+                <p>Refresco gelado em diversos sabores: Coca-Cola, Fanta, Sprite.</p>
+                <p><strong>R$ 5,00</strong></p>
+                <button class="cta-btn">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Sobremesa+Sorvete" alt="Sobremesa Sorvete">
+                <h3>Sobremesa Sorvete</h3>
+                <p>Sorvete cremoso com calda de chocolate. O toque doce perfeito.</p>
+                <p><strong>R$ 7,00</strong></p>
+                <button class="cta-btn">Comprar</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Combo+Veggie" alt="Combo Veggie">
+                <h3>Combo Veggie</h3>
+                <p>Hambúrguer vegetariano + Batata + Suco natural. Saudável e delicioso.</p>
+                <p><strong>R$ 20,00</strong></p>
+                <button class="cta-btn">Comprar</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2>Galeria de Pratos</h2>
+        <p>Veja nossas criações em ação! Imagens reais dos pratos e do ambiente.</p>
+        <div class="gallery-grid">
+            <img src="https://via.placeholder.com/300x200?text=Prato+1" alt="Prato 1">
+            <img src="https://via.placeholder.com/300x200?text=Prato+2" alt="Prato 2">
+            <img src="https://via.placeholder.com/300x200?text=Ambiente+1" alt="Ambiente 1">
+            <img src="https://via.placeholder.com/300x200?text=Prato+3" alt="Prato 3">
+            <
